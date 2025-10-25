@@ -1,0 +1,1080 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1.1%;
+  padding: 1.8rem 1.2rem 0;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.mobileContainer {
+  display: none;
+  width: 100%;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  width: 30.4rem;
+}
+
+/* Modern Menu Style */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  padding: 0.8rem 1.6rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 0.2rem 0;
+  border-radius: 0;
+  position: relative;
+}
+
+.menuLink {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 124%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 1.2rem 2.4rem;
+  position: relative;
+  border-radius: 10px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.menuLink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 136, 255, 0.1);
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+
+.menuLink::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0388ff, #049cff);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menuLink:hover,
+.menuItem:hover .menuLink {
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.menuLink:hover::before,
+.menuItem:hover .menuLink::before {
+  opacity: 1;
+}
+
+.menuLink:hover::after,
+.menuItem:hover .menuLink::after {
+  width: 50%;
+}
+
+.activeMenuLink {
+  color: #049cff;
+  background: rgba(3, 136, 255, 0.12);
+}
+
+.activeMenuLink::before {
+  opacity: 1;
+}
+
+.activeMenuLink::after {
+  width: 50%;
+}
+
+/* Buttons Container */
+.buttons {
+  height: 6.4rem;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0;
+  border: none;
+}
+
+/* Login Button */
+.loginBtn {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 124%;
+  display: flex;
+  height: 5.2rem;
+  padding: 1rem 2.8rem;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.loginBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(3, 136, 255, 0.1) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.loginBtn:hover {
+  border-color: rgba(4, 156, 255, 0.5);
+  color: #049cff;
+  background: rgba(4, 156, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.loginBtn:hover::before {
+  opacity: 1;
+}
+
+.loginBtn:active {
+  transform: translateY(0);
+}
+
+/* Get Quote Button - Modern Clean Design */
+.quoteBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  width: auto;
+  height: 5.2rem;
+  padding: 1.2rem 2.4rem;
+  border-radius: 10px;
+  background: #0388ff;
+  box-shadow: none;
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 124%;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.3px;
+}
+
+.quoteBtn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.quoteBtn:hover {
+  background: #0277e3;
+  transform: scale(1.02);
+}
+
+.quoteBtn:hover::before {
+  opacity: 1;
+}
+
+.quoteBtn:active {
+  transform: scale(0.98);
+}
+
+.chatIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100px;
+  padding: 1rem 1.4rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.chatIcon:hover {
+  background: rgba(4, 156, 255, 0.1);
+}
+
+.logo,
+.logoMobile {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logo:hover {
+  opacity: 0.85;
+}
+
+/* Tablet */
+@media (max-width: 1200px) {
+  .container {
+    padding: 1.44rem 1.44rem 0;
+  }
+
+  .logoContainer {
+    width: 24.32rem;
+  }
+
+  .menu {
+    gap: 0;
+    padding: 0.8rem 1.2rem;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .menuItem {
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .menuLink {
+    font-size: 1.32rem;
+    font-weight: 600;
+    line-height: 99.2%;
+    padding: 1rem 1.8rem;
+  }
+
+  .menuLink::before {
+    opacity: 0;
+  }
+
+  .menuLink:hover {
+    transform: scale(1.05);
+  }
+
+  .menuLink:hover::before {
+    opacity: 1;
+  }
+
+  .buttons {
+    height: 5.12rem;
+    border-radius: 9.6px;
+    box-shadow: none;
+    gap: 0.96rem;
+    padding: 0;
+  }
+
+  .loginBtn {
+    font-size: 1.28rem;
+    font-weight: 500;
+    line-height: 99.2%;
+    height: 4.48rem;
+    padding: 0.96rem 2.24rem;
+    border-radius: 8px;
+  }
+
+  .quoteBtn {
+    gap: 1.2rem;
+    width: auto;
+    height: 4.48rem;
+    padding: 0.96rem 2.24rem;
+    border-radius: 40px;
+    font-size: 1.28rem;
+    font-weight: 600;
+    line-height: 99.2%;
+  }
+
+  .chatIcon {
+    border-radius: 80px;
+    padding: 0.8rem 1.12rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .container {
+    display: none;
+  }
+
+  .mobileContainer {
+    margin: 1.8rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    background: #f2f5fe;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 100;
+  }
+
+  .top {
+    margin: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 88%;
+  }
+
+  .menuBtn {
+    display: flex;
+    width: 4.4rem;
+    height: 4.4rem;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    border: 1px solid rgba(0, 8, 34, 0.34);
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .menuBtn:hover {
+    background: rgba(3, 136, 255, 0.1);
+    border-color: rgba(3, 136, 255, 0.5);
+    transform: scale(1.05);
+  }
+
+  .menuBtn:active {
+    transform: scale(0.95);
+  }
+
+  .mobileMenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6.8rem;
+    padding: 8rem 3.4rem 4.3rem;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: top;
+  }
+
+  .mobileMenuOpen {
+    max-height: 600px;
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  .mobileMenuClosed {
+    max-height: 0;
+    opacity: 0;
+    transform: scaleY(0);
+    padding: 0 3.4rem;
+  }
+
+  .mobileNav {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+  }
+
+  .mobileNav .menuLink {
+    opacity: 0;
+  }
+
+  .mobileButtons {
+    opacity: 0;
+  }
+
+  .mobileMenuOpen .mobileNav .menuLink {
+    animation: slideInUp 0.4s ease-out forwards;
+  }
+
+  .mobileMenuOpen .mobileNav .menuLink:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  .mobileMenuOpen .mobileNav .menuLink:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .mobileMenuOpen .mobileNav .menuLink:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .mobileMenuOpen .mobileNav .menuLink:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+
+  .mobileMenuOpen .mobileButtons {
+    animation: slideInUp 0.4s ease-out forwards;
+    animation-delay: 0.5s;
+  }
+
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .menuLink {
+  color: #000822;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 124%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 1.2rem 2.2rem;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+}
+
+.menuLink svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+  .menuLink::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 136, 255, 0.08);
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+  }
+
+  .menuLink::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #0388ff, #049cff);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .menuLink:hover {
+    color: #0388ff;
+    transform: scale(1.05);
+  }
+
+  .menuLink:hover::before {
+    opacity: 1;
+  }
+
+  .menuLink:hover::after {
+    width: 40%;
+  }
+
+  .activeMenuLink {
+    color: #0388ff;
+    background: rgba(3, 136, 255, 0.1);
+  }
+
+  .activeMenuLink::before {
+    opacity: 1;
+  }
+
+  .activeMenuLink::after {
+    width: 40%;
+  }
+
+  .mobileButtons {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 0;
+    opacity: 0;
+  }
+
+  .loginBtn {
+    display: flex;
+    height: 5.2rem;
+    width: 100%;
+    padding: 1.2rem 2.4rem;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    border: 1.5px solid rgba(0, 8, 34, 0.2);
+    cursor: pointer;
+    background: transparent;
+    color: #000822;
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 124%;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .loginBtn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 136, 255, 0.08);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .loginBtn:hover {
+    background: rgba(3, 136, 255, 0.1);
+    border-color: rgba(3, 136, 255, 0.3);
+    color: #0388ff;
+    transform: translateY(-2px);
+  }
+
+  .loginBtn:hover::before {
+    opacity: 1;
+  }
+
+  .loginBtn:active {
+    transform: translateY(0);
+  }
+
+  .quoteBtn {
+    display: flex;
+    height: 5.2rem;
+    width: auto;
+    padding: 1.2rem 2.4rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    border-radius: 10px;
+    background: #0388ff;
+    box-shadow: none;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    line-height: 124%;
+    font-size: 1.4rem;
+    letter-spacing: 0.3px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quoteBtn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .quoteBtn:hover {
+    background: #0277e3;
+    transform: scale(1.02);
+  }
+
+  .quoteBtn:hover::before {
+    opacity: 1;
+  }
+
+  .quoteBtn:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Sticky Header on Scroll */
+@keyframes slideDownSticky {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stickyHeader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, rgba(0, 8, 34, 0.95) 0%, rgba(10, 15, 46, 0.95) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(3, 136, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 8, 34, 0.3);
+  animation: slideDownSticky 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.stickyContent {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.2rem 3.4%;
+  gap: 1rem;
+  position: relative;
+}
+
+.stickyLogoContainer {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  grid-column: 1;
+}
+
+.stickyLogo {
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.stickyLogo:hover {
+  transform: scale(1.05);
+}
+
+.stickyMenu {
+  display: flex;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0 1rem;
+  justify-content: flex-end;
+  grid-column: 3;
+}
+
+.stickyMenu a {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.8rem 1.6rem;
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+}
+
+.stickyMenu a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0388ff, #049cff);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+.stickyMenu a:hover {
+  color: #fff;
+  background: rgba(3, 136, 255, 0.1);
+}
+
+.stickyMenu a:hover::after {
+  width: 80%;
+}
+
+.stickyButtons {
+  display: flex;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.stickyLoginBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.8rem;
+  height: auto;
+  border-radius: 8px;
+  background: transparent;
+  border: 1.5px solid rgba(3, 136, 255, 0.5);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.stickyLoginBtn:hover {
+  background: rgba(3, 136, 255, 0.15);
+  border-color: rgba(3, 136, 255, 0.8);
+  color: #fff;
+}
+
+.stickyQuoteBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.8rem;
+  height: auto;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0388ff 0%, #049cff 100%);
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.stickyQuoteBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.stickyQuoteBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(3, 136, 255, 0.4);
+}
+
+.stickyQuoteBtn:hover::before {
+  opacity: 1;
+}
+
+@media (max-width: 1200px) {
+  .stickyContent {
+    padding: 1rem 4%;
+  }
+
+  .stickyMenu {
+    gap: 0.2rem;
+  }
+
+  .stickyMenu a {
+    font-size: 1.1rem;
+    padding: 0.6rem 1.2rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .stickyHeader {
+    display: none;
+  }
+}
+
+/* Dropdown Styles - Desktop */
+.menuItem {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(0, 8, 34, 0.95) 0%, rgba(10, 15, 46, 0.95) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(3, 136, 255, 0.25);
+  border-radius: 10px;
+  min-width: 220px;
+  margin-top: 0.2rem;
+  z-index: 1001;
+  animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  padding: 1.4rem 2rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 0;
+  position: relative;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dropdownIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: #0388ff;
+  transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dropdownIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dropdownItem:first-child {
+  border-radius: 9px 9px 0 0;
+}
+
+.dropdownItem:last-child {
+  border-radius: 0 0 9px 9px;
+}
+
+.dropdownItem:hover {
+  background: rgba(3, 136, 255, 0.15);
+  color: #049cff;
+  padding-left: 2rem;
+}
+
+.dropdownItem:hover .dropdownIcon {
+  color: #049cff;
+}
+
+/* Sticky Dropdown Styles */
+.stickyDropdownContainer {
+  position: relative;
+  padding-bottom: 0.2rem;
+}
+
+.stickyMenuButton {
+  color: rgba(255, 255, 255, 0.8);
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 0.8rem 1.6rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.stickyMenuButton svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stickyMenuButton::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0388ff, #049cff);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.stickyMenuButton:hover,
+.stickyDropdownContainer:hover .stickyMenuButton {
+  color: #fff;
+  background: rgba(3, 136, 255, 0.1);
+  border-radius: 8px;
+}
+
+.stickyMenuButton:hover::after,
+.stickyDropdownContainer:hover .stickyMenuButton::after {
+  width: 80%;
+}
+
+.stickyDropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(0, 8, 34, 0.95) 0%, rgba(10, 15, 46, 0.95) 100%);
+  border: 1px solid rgba(3, 136, 255, 0.25);
+  border-radius: 8px;
+  min-width: 200px;
+  margin-top: 0.2rem;
+  z-index: 1002;
+  animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stickyDropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  padding: 1.1rem 1.8rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.stickyDropdownItem:first-child {
+  border-radius: 7px 7px 0 0;
+}
+
+.stickyDropdownItem:last-child {
+  border-radius: 0 0 7px 7px;
+}
+
+.stickyDropdownItem:hover {
+  background: rgba(3, 136, 255, 0.15);
+  color: #049cff;
+  padding-left: 1.8rem;
+}
+
+.stickyDropdownItem:hover .dropdownIcon {
+  color: #049cff;
+}
+
+/* Mobile Dropdown Styles */
+.mobileDropdownContainer {
+  width: 100%;
+}
+
+.mobileMenuLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: #000822;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  font-weight: 600;
+  padding: 1.2rem 2.2rem;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  gap: 1.2rem;
+}
+
+.dropdownArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  width: 20px;
+  height: 20px;
+  color: #000822;
+  flex-shrink: 0;
+}
+
+.dropdownArrow svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dropdownArrowOpen {
+  transform: rotate(180deg);
+}
+
+.mobileDropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: linear-gradient(135deg, rgba(0, 8, 34, 0.95) 0%, rgba(10, 15, 46, 0.95) 100%);
+  border-radius: 8px;
+  margin: 0.8rem 0 1rem;
+  overflow: hidden;
+  animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobileDropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 1.3rem 2.4rem;
+  font-size: 1.65rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.mobileDropdownItem:hover {
+  background: rgba(3, 136, 255, 0.15);
+  color: #049cff;
+  padding-left: 2.8rem;
+}
+
+.mobileDropdownItem:hover .dropdownIcon {
+  color: #0388ff;
+}
+
+/* Mobile menu animation updates */
+@media (max-width: 900px) {
+  .mobileMenuOpen .mobileNav .mobileDropdownContainer {
+    animation: slideInUp 0.4s ease-out forwards;
+  }
+
+  .mobileMenuOpen .mobileNav .mobileDropdownContainer:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  .mobileMenuOpen .mobileNav .mobileDropdownContainer:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .mobileMenuOpen .mobileNav .mobileDropdownContainer:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .mobileMenuOpen .mobileNav .mobileDropdownContainer:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+  .mobileMenuOpen .mobileNav .mobileDropdownContainer:nth-child(5) {
+    animation-delay: 0.5s;
+  }
+}

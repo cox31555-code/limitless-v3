@@ -1,0 +1,532 @@
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.wrapper {
+  width: 100vw;
+  background: linear-gradient(135deg, #f8fafc 0%, #f0f5fb 50%, #f8fafc 100%);
+  padding: 6rem 0;
+  position: relative;
+  overflow: visible;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+.wrapper::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 10%;
+  width: 60rem;
+  height: 60rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(3, 136, 255, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  right: 5%;
+  width: 50rem;
+  height: 50rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(3, 136, 255, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 3.4%;
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 6.8%);
+}
+
+.headerSection {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4rem;
+  margin-bottom: 5rem;
+  animation: slideUp 0.8s ease forwards;
+}
+
+.title {
+  color: #000822;
+  font-size: 4.8rem;
+  font-weight: 800;
+  line-height: 110%;
+  letter-spacing: -1.5px;
+  margin: 0 0 1rem 0;
+}
+
+.subtitle {
+  color: #5a6b7d;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 140%;
+  margin: 0;
+}
+
+.badgeSection {
+  flex-shrink: 0;
+  animation: slideUp 0.8s ease forwards;
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.trustpilotBadge {
+  background: white;
+  border-radius: 1.6rem;
+  padding: 2.4rem 3rem;
+  border: 1.5px solid #e8ecf1;
+  box-shadow: 0 4px 16px rgba(0, 8, 34, 0.08);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.trustpilotBadge:hover {
+  background: white;
+  border-color: #0388ff;
+  box-shadow: 0 12px 32px rgba(3, 136, 255, 0.15);
+  transform: translateY(-4px);
+}
+
+.badgeContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  align-items: center;
+  text-align: center;
+}
+
+.logoWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: #f0f8f7;
+  border-radius: 1.2rem;
+  border: 1px solid #d4f1ed;
+}
+
+.ratingDisplay {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ratingNumber {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #000822;
+  line-height: 100%;
+}
+
+.starsRow {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.starsRow .star {
+  color: #ffc107;
+  font-size: 1.8rem;
+}
+
+.filledStar {
+  color: #ffc107;
+  font-size: 1.6rem;
+}
+
+.reviewCount {
+  color: #5a6b7d;
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.badgeInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.carouselWrapper {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4rem;
+  flex: 1;
+  animation: cardSlideIn 0.6s ease forwards;
+}
+
+.reviewCard {
+  background: white;
+  border-radius: 1.6rem;
+  padding: 2.8rem;
+  border: 1px solid #e8ecf1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  height: 100%;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 8, 34, 0.04);
+}
+
+.reviewCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(3, 136, 255, 0.3), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.reviewCard:hover::before {
+  opacity: 1;
+}
+
+.reviewCard:hover {
+  background: white;
+  border-color: #0388ff;
+  box-shadow: 0 12px 32px rgba(3, 136, 255, 0.12);
+  transform: translateY(-6px);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+}
+
+.reviewText {
+  color: #2a3640;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 160%;
+  margin: 0;
+  flex: 1;
+}
+
+.cardBottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid #e8ecf1;
+}
+
+.authorInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.authorName {
+  color: #000822;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.verifiedBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #f0f8f7;
+  border: 1px solid #d4f1ed;
+  border-radius: 0.8rem;
+  padding: 0.5rem 0.9rem;
+}
+
+.verifiedBadge span {
+  color: #00b582;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.reviewDate {
+  color: #8a94a6;
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.navButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: white;
+  border: 1.5px solid #e8ecf1;
+  color: #0388ff;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 8, 34, 0.04);
+}
+
+.navButton:hover {
+  background: white;
+  border-color: #0388ff;
+  box-shadow: 0 8px 24px rgba(3, 136, 255, 0.15);
+  transform: scale(1.1);
+}
+
+.navButton:active {
+  transform: scale(0.95);
+}
+
+.dotsContainer {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e8ecf1;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  padding: 0;
+}
+
+.dot:hover {
+  background: #0388ff;
+  transform: scale(1.2);
+}
+
+.dot.activeDot {
+  background: #0388ff;
+  width: 28px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(3, 136, 255, 0.3);
+}
+
+@media screen and (max-width: 1200px) {
+  .wrapper {
+    padding: 6rem 0;
+  }
+
+  .container {
+    padding: 0 4%;
+    width: calc(100% - 8%);
+  }
+
+  .headerSection {
+    gap: 2rem;
+    flex-direction: column;
+  }
+
+  .cardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .trustpilotBadge {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .wrapper {
+    padding: 5rem 0;
+  }
+
+  .container {
+    padding: 0 4%;
+    width: calc(100% - 8%);
+  }
+
+  .title {
+    font-size: 3.2rem;
+  }
+
+  .subtitle {
+    font-size: 1.5rem;
+  }
+
+  .headerSection {
+    margin-bottom: 4rem;
+  }
+
+  .cardsGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .carouselWrapper {
+    gap: 1.5rem;
+  }
+
+  .navButton {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media screen and (max-width: 650px) {
+  .wrapper {
+    padding: 4rem 0;
+  }
+
+  .container {
+    padding: 0 4%;
+    width: calc(100% - 8%);
+  }
+
+  .title {
+    font-size: 2.4rem;
+  }
+
+  .subtitle {
+    font-size: 1.4rem;
+  }
+
+  .headerSection {
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .badgeSection {
+    width: 100%;
+  }
+
+  .trustpilotBadge {
+    padding: 2rem 2.4rem;
+  }
+
+  .reviewCard {
+    padding: 2.2rem;
+    gap: 1.6rem;
+  }
+
+  .reviewText {
+    font-size: 1.4rem;
+  }
+
+  .authorName {
+    font-size: 1.4rem;
+  }
+
+  .navButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .dot.activeDot {
+    width: 24px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .wrapper {
+    padding: 3.5rem 0;
+  }
+
+  .container {
+    padding: 0 4%;
+    width: calc(100% - 8%);
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1.3rem;
+  }
+
+  .headerSection {
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .badgeSection {
+    width: 100%;
+  }
+
+  .trustpilotBadge {
+    padding: 1.8rem 2rem;
+  }
+
+  .carouselWrapper {
+    gap: 1rem;
+  }
+
+  .reviewCard {
+    padding: 1.8rem;
+    gap: 1.4rem;
+  }
+
+  .reviewText {
+    font-size: 1.3rem;
+    line-height: 150%;
+  }
+
+  .navButton {
+    width: 40px;
+    height: 40px;
+  }
+
+  .dotsContainer {
+    gap: 0.6rem;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .dot.activeDot {
+    width: 20px;
+  }
+}

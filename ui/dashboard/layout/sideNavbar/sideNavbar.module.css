@@ -1,0 +1,133 @@
+.container {
+  display: flex;
+  width: 31.8rem;
+  padding: 1.8rem 1.2rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex-shrink: 0;
+  border-radius: 1.8rem;
+  background: #fff;
+  margin-top: 5.8rem;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: top;
+}
+
+.sidebarOpen {
+  max-height: 600px;
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.sidebarClosed {
+  max-height: 0;
+  opacity: 0;
+  transform: scaleY(0);
+  padding: 0 1.2rem;
+  margin-top: 0;
+}
+
+.sidebarDesktop {
+  max-height: none;
+  opacity: 1;
+  transform: scaleY(1);
+  transition: none;
+}
+
+.sidebarDesktop .navItem {
+  opacity: 1;
+  animation: none;
+}
+.navItems {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 0.3rem;
+}
+.navItem {
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 1rem 1.4rem;
+  gap: 1.4rem;
+  color: rgba(0, 8, 34, 0.44);
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 124%;
+  border-radius: 8px;
+  box-shadow: 0 4px 84px 0 rgba(0, 8, 34, 0.04);
+  width: 100%;
+  transition: all 0.3s ease-in-out;
+  opacity: 0;
+}
+
+.sidebarOpen .navItem {
+  animation: slideInUp 0.4s ease-out forwards;
+}
+.activeNavItem {
+  background: #049cff;
+  color: #fff;
+}
+.activeNavItem .icon {
+  color: #fff;
+}
+.navItem:hover {
+  background: #049cff;
+  color: #fff;
+}
+.navItem:hover .icon {
+  color: #fff;
+}
+.icon {
+  width: 2.4rem;
+  height: 2.5rem;
+  color: #00082270;
+  transition: all 0.3s ease-in-out;
+}
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .container {
+    width: 100%;
+    margin-top: 0;
+    background: white;
+  }
+
+  .sidebarClosed {
+    margin-top: 0;
+  }
+
+  .sidebarOpen {
+    margin-top: 0;
+  }
+
+  /* On mobile, desktop class should behave like mobile */
+  .sidebarDesktop {
+    max-height: 0;
+    opacity: 0;
+    transform: scaleY(0);
+    padding: 0 1.2rem;
+    margin-top: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebarDesktop .navItem {
+    opacity: 0;
+  }
+}

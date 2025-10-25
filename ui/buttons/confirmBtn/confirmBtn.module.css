@@ -1,0 +1,111 @@
+.confirmBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  width: 100%;
+  height: 5.8rem;
+  padding: 1.3rem 2.6rem;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #0388ff 0%, #049cff 100%);
+  border: none;
+  box-shadow: 0 12px 36px rgba(3, 136, 255, 0.25);
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 120%;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.confirmBtn:hover {
+  background: linear-gradient(135deg, #049cff 0%, #0388ff 100%);
+  box-shadow: 0 16px 44px rgba(3, 136, 255, 0.32);
+  transform: translateY(-4px);
+}
+
+.confirmBtn:active {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(3, 136, 255, 0.24);
+}
+
+.confirmBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 8px 24px rgba(3, 136, 255, 0.14);
+}
+
+.confirmBtn:disabled:hover {
+  transform: none;
+  background: linear-gradient(135deg, #0388ff 0%, #049cff 100%);
+  box-shadow: 0 8px 24px rgba(3, 136, 255, 0.14);
+}
+
+.arrowRight {
+  display: inline-flex;
+  width: 1.9rem;
+  height: 1.9rem;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: brightness(0) invert(1);
+}
+
+.confirmBtn:hover .arrowRight {
+  transform: translateX(6px);
+}
+
+@media screen and (max-width: 1200px) {
+  .confirmBtn {
+    height: 5.6rem;
+    font-size: 1.3rem;
+    padding: 1.2rem 2.4rem;
+    box-shadow: 0 10px 32px rgba(3, 136, 255, 0.22);
+  }
+}
+
+@media screen and (max-width: 1000px) {
+  .confirmBtn {
+    height: 5.4rem;
+    font-size: 1.25rem;
+    padding: 1.1rem 2.3rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 32px rgba(3, 136, 255, 0.22);
+  }
+
+  .arrowRight {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .confirmBtn:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .confirmBtn {
+    height: 5.2rem;
+    font-size: 1.2rem;
+    padding: 1rem 2rem;
+    border-radius: 14px;
+    gap: 1rem;
+    box-shadow: 0 8px 24px rgba(3, 136, 255, 0.18);
+  }
+
+  .arrowRight {
+    display: none;
+  }
+
+  .confirmBtn:hover {
+    transform: translateY(-3px);
+  }
+
+  .confirmBtn:active {
+    transform: translateY(-1px);
+  }
+}

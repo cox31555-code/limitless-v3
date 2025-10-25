@@ -1,0 +1,95 @@
+.left {
+  border-radius: 18px;
+  background: #e5ebfe;
+  width: 80rem;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+.container {
+  /* padding: 0 4.4%; */
+  display: flex;
+  justify-content: space-between;
+  margin: 4.2rem 0 8.2rem;
+  /* flex-wrap: wrap; */
+  gap: 2.6rem;
+}
+.durationContainer {
+  display: flex;
+  gap: 1.4rem;
+}
+.orderSummery {
+  width: 75.3rem;
+  margin: -19.5rem auto 0;
+  z-index: 3;
+  position: relative;
+}
+.orderSummeryContainer {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  align-items: center;
+  /* flex-wrap: wrap; */
+}
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+.coverLevel {
+  display: none;
+}
+@media (max-width: 1350px) {
+  .container {
+    /* flex-direction: column-reverse; */
+    /* gap: 2.4rem;
+    justify-content: center;
+    align-items: center; */
+    width: 90%;
+  }
+  .coverLevel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+  .orderSummeryContainer {
+    margin: 2rem 4.4% 0;
+  }
+  .orderSummery {
+    margin: 0;
+    /* width: max(40rem, 100%); */
+  }
+  .right {
+    display: none;
+  }
+  .left {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 1050px) {
+  .orderSummeryContainer {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column-reverse;
+    margin: 3rem 0 0;
+  }
+  /* .coverLevel {
+    width: 100%;
+  } */
+}
+@media (max-width: 800px) {
+  .left {
+    width: 100%;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+  .durationContainer {
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+  /* .orderSummeryContainer {
+    margin: 0;
+  } */
+}

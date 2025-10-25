@@ -1,0 +1,64 @@
+.container {
+  width: 100%;
+  border-radius: 16px;
+  background: #fff;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2.4rem 2.4rem 1.5rem;
+  /* border-bottom: 1px solid rgba(0, 8, 34, 0.18); */
+}
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.editIcon {
+  cursor: pointer;
+}
+.title {
+  color: #0388ff;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 124%;
+  letter-spacing: 0.64px;
+  margin-top: 1.3rem;
+}
+.value {
+  display: flex;
+  align-items: center;
+  padding: 2.4rem;
+  height: 6.4rem;
+  border-radius: 12px;
+  background: #f3f3f3;
+  margin: 0 1.2rem 1.2rem;
+}
+.valueTitle {
+  color: #6b6b6b;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+}
+@media screen and (max-width: 800px) {
+  .container {
+    width: 100%;
+  }
+  .header {
+    padding: 2rem 2.3rem 1.9rem !important;
+  }
+  .headerLeft {
+    gap: 2.8rem;
+  }
+  .title {
+    margin-top: 0;
+    font-size: 1.4rem;
+  }
+  .value {
+    padding: 1.8rem 1.6rem;
+  }
+  .valueTitle {
+    font-size: 1.4rem;
+  }
+}

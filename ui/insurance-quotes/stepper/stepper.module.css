@@ -1,0 +1,81 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 80rem;
+  gap: 2.4rem;
+}
+.stepperItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+  flex: 1;
+}
+.stepperItemText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+}
+.stepperLine,
+.stepperLine2 {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3px;
+  background: linear-gradient(90deg, #0388ff 0%, transparent 100%);
+  position: relative;
+}
+.stepperLine svg,
+.stepperLine2 svg {
+  display: none;
+}
+.stepperNumber {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 130%;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #0388ff 0%, #049cff 100%);
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+}
+.stepperTitle {
+  color: #fff;
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 110%;
+  letter-spacing: -0.3px;
+}
+
+@media screen and (max-width: 900px) {
+  .stepper {
+    max-width: 100%;
+    gap: 1.6rem;
+  }
+  .stepperItem {
+    gap: 1.6rem;
+  }
+  .stepperItemText {
+    gap: 1rem;
+  }
+  .stepperLine,
+  .stepperLine2 {
+    height: 2px;
+    flex: 0.6;
+  }
+  .stepperNumber {
+    font-size: 1rem;
+    padding: 0.3rem 0.6rem;
+  }
+  .stepperTitle {
+    font-size: 2rem;
+  }
+}

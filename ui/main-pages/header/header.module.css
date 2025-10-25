@@ -1,0 +1,250 @@
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-40px) rotate(3deg);
+  }
+  66% {
+    transform: translateY(20px) rotate(-3deg);
+  }
+}
+
+@keyframes floatContact {
+  0%, 100% {
+    transform: translateY(0px) scale(1) rotateZ(0deg);
+  }
+  50% {
+    transform: translateY(-30px) scale(1.05) rotateZ(2deg);
+  }
+}
+
+@keyframes gridPulse {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    filter: drop-shadow(0 10px 20px rgba(3, 136, 255, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 20px 40px rgba(3, 136, 255, 0.4));
+  }
+}
+
+@keyframes driftHorizontal {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+
+@keyframes driftDiagonal {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 150px 150px;
+  }
+}
+
+@keyframes driftVertical {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 200px;
+  }
+}
+
+.squares {
+  display: none !important;
+}
+
+.contact {
+  position: absolute;
+  top: 3.5rem;
+  right: 40rem;
+}
+.wrapper {
+  padding: 20rem 0 8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+  width: 100%;
+  min-height: 135vh;
+}
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 5% 0 2.6%;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 2.8rem;
+  flex-basis: 45.5%;
+  position: relative;
+  z-index: 1;
+}
+
+.subTitle {
+  color: #049cff;
+  font-size: 1.4rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 124%;
+  letter-spacing: 0.56px;
+  text-transform: uppercase;
+}
+.title {
+  color: #fff;
+  font-size: 6.7rem;
+  font-weight: 700;
+  line-height: 94%; /* 69.56px */
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.titleSpan {
+  color: #049cff;
+  white-space: nowrap;
+  position: relative;
+}
+.description {
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 124%;
+  letter-spacing: 0.64px;
+  margin-bottom: 1rem;
+}
+@keyframes drawLine {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 100;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+.curvedBorder {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: auto;
+  animation: drawLine 1.5s ease-out forwards;
+  filter: drop-shadow(0 2px 4px rgba(4, 156, 255, 0.3));
+}
+
+.features {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5rem;
+  margin: 0 1.3%;
+}
+.confirmBtn {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  display: flex;
+  height: 4.8rem;
+  padding: 0 2.4rem;
+  align-items: center;
+  border-radius: 1.2rem;
+  background: #0388ff;
+  box-shadow: 0 4px 84px 0 rgba(0, 8, 34, 0.04);
+  border: none;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 124%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.confirmBtn:hover {
+  background: rgba(3, 137, 255, 0.8);
+}
+@media screen and (max-width: 900px) {
+  .squares {
+    width: 100%;
+    height: 120%;
+    top: -7.5rem;
+    right: 0;
+    left: 0;
+    animation: driftHorizontal 12s linear infinite, driftDiagonal 20s linear infinite;
+  }
+  .contact {
+    width: 378.906px;
+    height: 502.617px;
+    top: 35rem;
+    right: -10rem;
+    animation: floatContact 5s ease-in-out infinite, glow 3s ease-in-out infinite;
+  }
+  .wrapper {
+    padding: 3.9rem 6% 3.4rem;
+    gap: 3.5rem;
+  }
+  .container {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 3.4rem;
+    width: 100%;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .content {
+    gap: 2.8rem;
+    flex-basis: 100%;
+    max-width: 85%;
+  }
+
+  .subTitle {
+    font-size: 1.4rem;
+    max-width: 90%;
+  }
+  .title {
+    font-size: 4.1rem;
+    gap: 0.3rem;
+  }
+  .description {
+    font-size: 1.3rem;
+    margin-bottom: 0;
+  }
+  .features {
+    flex-direction: column;
+    gap: 1.2rem;
+    margin: 0;
+  }
+  .features > div {
+    width: 100%;
+  }
+  .confirmBtn {
+    gap: 1.7rem;
+    height: 4.5rem;
+    padding: 0 2.4rem;
+    border-radius: 1.2rem;
+    font-size: 1.5rem;
+  }
+}

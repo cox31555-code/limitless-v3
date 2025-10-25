@@ -1,0 +1,63 @@
+.page {
+  margin: 6rem 0 11.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.page > div {
+  width: 100%;
+}
+.claims {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rem;
+  margin-top: 7.5rem;
+}
+.claimsTitle {
+  color: #000822;
+  font-size: 4.4rem;
+  font-weight: 700;
+  line-height: 100%;
+}
+.claimsContainer {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+}
+.fullWidthContainer{
+  width: 100%;
+}
+.fullWidthContainer > form{
+  width: 100%;
+}
+@media screen and (max-width: 900px) {
+  .page {
+    margin: 3.8rem 0 3.9rem;
+    width: 100%;
+  }
+  .claims {
+    gap: 2.5rem;
+    margin-top: 4.8rem;
+  }
+  .claimsTitle {
+    font-size: 2.4rem;
+  }
+  .claimsContainer {
+    gap: 2.4rem;
+    flex-direction: column;
+  }
+  /* .claimsContainer :first-child .img {
+    width: 63px;
+    height: 60px;
+  }
+  .claimsContainer :nth-child(2).img {
+    width: 69px;
+    height: 67px;
+  } */
+}

@@ -1,0 +1,127 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 3.6rem;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #fafbff 0%, #f8f9ff 100%);
+  padding: 3rem 3rem 4rem;
+  border: 1px solid rgba(3, 136, 255, 0.08);
+}
+.header {
+  display: flex;
+  gap: 3.6rem;
+  width: 85%;
+}
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.title {
+  color: #000822;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 130%;
+  letter-spacing: 0.2px;
+}
+.description {
+  color: rgba(0, 8, 34, 0.6);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 140%;
+  letter-spacing: 0.2px;
+}
+.selectionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.selectionItem,
+.selectedItem {
+  flex: 1;
+  display: flex;
+  padding: 1.8rem 2.2rem;
+  max-width: 30rem;
+  height: 5.2rem;
+  align-items: center;
+  gap: 2.8rem;
+  border-radius: 12px;
+  background: #fff;
+  border: 1.5px solid rgba(3, 136, 255, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 8, 34, 0.04);
+  color: #000822;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 130%;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.selectionItem:hover {
+  background: #f8fbff;
+  border-color: rgba(3, 136, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(3, 136, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.selectedItem {
+  background: linear-gradient(135deg, #0388ff 0%, #0270cc 100%);
+  border-color: #0388ff;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(3, 136, 255, 0.3);
+}
+
+.selectedItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(3, 136, 255, 0.4);
+}
+
+.selectionSpan {
+  display: flex;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid rgba(3, 136, 255, 0.3);
+  flex-shrink: 0;
+}
+
+.selectedSpan {
+  background: #fff;
+  border: 2px solid #fff;
+  box-shadow: inset 0 0 0 4px #0388ff;
+}
+@media screen and (max-width: 900px) {
+  .container {
+    gap: 2.6rem;
+    padding: 3rem 2.4rem;
+  }
+  .img {
+    width: 6rem;
+    height: 8rem;
+  }
+  .header {
+    gap: 2.6rem;
+    flex-direction: column;
+    width: 80%;
+  }
+  .headerContent {
+    gap: 0.8rem;
+    flex-direction: column;
+  }
+  .title,
+  .description {
+    font-size: 1.4rem;
+  }
+  .selectionContainer {
+    gap: 1.6rem;
+  }
+  .selectionItem,
+  .selectedItem {
+    padding: 1.5rem 1.2rem;
+    max-width: 27rem;
+    height: 4.2rem;
+    gap: 1.2rem;
+  }
+}
