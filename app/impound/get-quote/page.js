@@ -117,33 +117,41 @@ const ImpoundInsuranceContent = () => {
         foundVehicleData: foundVehicleData,
       };
 
-      const response = await fetch(`${API_BASE_URL}/api/insurance`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(submissionData),
-      });
+      // ============ BACKEND REQUEST COMMENTED OUT - USING DUMMY DATA ============
+      // const response = await fetch(`${API_BASE_URL}/api/insurance`, {
+      //   method: "POST",
+      //   headers: {
+      //     "Content-Type": "application/json",
+      //   },
+      //   body: JSON.stringify(submissionData),
+      // });
 
-      const result = await response.json();
+      // const result = await response.json();
 
-      if (response.status === 409) {
-        toast.error(
-          `An account with email ${data.userDetails.email} already exists. Please login to continue.`
-        );
-        router.push(
-          `/login?email=${encodeURIComponent(data.userDetails.email)}`
-        );
-        return;
-      }
+      // if (response.status === 409) {
+      //   toast.error(
+      //     `An account with email ${data.userDetails.email} already exists. Please login to continue.`
+      //   );
+      //   router.push(
+      //     `/login?email=${encodeURIComponent(data.userDetails.email)}`
+      //   );
+      //   return;
+      // }
 
-      if (!response.ok) {
-        throw new Error(
-          result.message || "Failed to submit insurance application"
-        );
-      }
+      // if (!response.ok) {
+      //   throw new Error(
+      //     result.message || "Failed to submit insurance application"
+      //   );
+      // }
 
-      const insuranceId = result.data.insurance._id;
+      // const insuranceId = result.data.insurance._id;
+      // ============ END OF COMMENTED BACKEND REQUEST ============
+
+      // Simulate backend processing delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      // Dummy insurance ID for testing
+      const insuranceId = "dummy-insurance-id-" + Date.now();
 
       toast.success("Insurance application submitted successfully!", {
         position: "top-right",

@@ -107,26 +107,45 @@ const PersonalDetailsForm = ({ form }) => {
     setIsLoadingAddresses(true);
 
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/insurance/lookup-postcode/${encodeURIComponent(
-          postcode.trim()
-        )}`
-      );
+      // ============ BACKEND REQUEST COMMENTED OUT - USING DUMMY DATA ============
+      // const response = await fetch(
+      //   `${API_BASE_URL}/api/insurance/lookup-postcode/${encodeURIComponent(
+      //     postcode.trim()
+      //   )}`
+      // );
 
-      if (!response.ok) {
-        throw new Error("Failed to lookup postcode");
-      }
+      // if (!response.ok) {
+      //   throw new Error("Failed to lookup postcode");
+      // }
 
-      const result = await response.json();
+      // const result = await response.json();
 
-      if (result.status === "success" && result.data.addresses) {
-        setAddresses(result.data.addresses);
-        setShowAddressDropdown(true);
-        // Clear the current address value
-        setValue("userDetails.address", "");
-      } else {
-        alert("No addresses found for this postcode");
-      }
+      // if (result.status === "success" && result.data.addresses) {
+      //   setAddresses(result.data.addresses);
+      //   setShowAddressDropdown(true);
+      //   // Clear the current address value
+      //   setValue("userDetails.address", "");
+      // } else {
+      //   alert("No addresses found for this postcode");
+      // }
+      // ============ END OF COMMENTED BACKEND REQUEST ============
+
+      // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 600));
+
+      // Dummy addresses for testing
+      const dummyAddresses = [
+        "123 High Street, London, " + postcode.trim().toUpperCase(),
+        "456 Park Avenue, London, " + postcode.trim().toUpperCase(),
+        "789 Queen's Road, London, " + postcode.trim().toUpperCase(),
+        "10 Baker Street, London, " + postcode.trim().toUpperCase(),
+        "22 Oxford Street, London, " + postcode.trim().toUpperCase(),
+      ];
+
+      setAddresses(dummyAddresses);
+      setShowAddressDropdown(true);
+      // Clear the current address value
+      setValue("userDetails.address", "");
     } catch (error) {
       console.error("Error looking up postcode:", error);
       alert("Failed to lookup postcode. Please try again.");

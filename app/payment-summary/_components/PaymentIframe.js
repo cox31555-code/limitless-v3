@@ -12,42 +12,58 @@ export default function PaymentIframe({ insuranceId, show, onClose }) {
   useEffect(() => {
     if (!show || !insuranceId) return;
 
-    // Check payment status every 3 seconds
-    const intervalId = setInterval(async () => {
-      try {
-        const response = await fetch(
-          `${apiUrl}/api/insurance/check-payment-status/${insuranceId}`,
-          {
-            method: "GET",
-            credentials: "include",
-          }
-        );
+    // ============ BACKEND REQUEST COMMENTED OUT - USING DUMMY SIMULATION ============
+    // // Check payment status every 3 seconds
+    // const intervalId = setInterval(async () => {
+    //   try {
+    //     const response = await fetch(
+    //       `${apiUrl}/api/insurance/check-payment-status/${insuranceId}`,
+    //       {
+    //         method: "GET",
+    //         credentials: "include",
+    //       }
+    //     );
 
-        if (response.ok) {
-          const data = await response.json();
-          console.log("Payment status:", data.data.paid);
+    //     if (response.ok) {
+    //       const data = await response.json();
+    //       console.log("Payment status:", data.data.paid);
 
-          if (data.data.paid === true) {
-            setIsPaid(true);
-            clearInterval(intervalId);
+    //       if (data.data.paid === true) {
+    //         setIsPaid(true);
+    //         clearInterval(intervalId);
             
-            // Show success message
-            toast.success("Payment successful! Redirecting...");
+    //         // Show success message
+    //         toast.success("Payment successful! Redirecting...");
             
-            // Wait a moment then close iframe and redirect to payment confirmation page
-            setTimeout(() => {
-              onClose();
-              router.push(`/payment?id=${insuranceId}`);
-            }, 2000);
-          }
-        }
-      } catch (error) {
-        console.error("Error checking payment status:", error);
-      }
-    }, 3000); // Check every 3 seconds
+    //         // Wait a moment then close iframe and redirect to payment confirmation page
+    //         setTimeout(() => {
+    //           onClose();
+    //           router.push(`/payment?id=${insuranceId}`);
+    //         }, 2000);
+    //       }
+    //     }
+    //   } catch (error) {
+    //     console.error("Error checking payment status:", error);
+    //   }
+    // }, 3000); // Check every 3 seconds
+    // ============ END OF COMMENTED BACKEND REQUEST ============
 
-    // Cleanup interval on unmount or when show changes
-    return () => clearInterval(intervalId);
+    // Simulate payment completion after 5 seconds
+    const timeoutId = setTimeout(() => {
+      setIsPaid(true);
+      
+      // Show success message
+      toast.success("Payment successful! Redirecting...");
+      
+      // Wait a moment then close iframe and redirect to payment confirmation page
+      setTimeout(() => {
+        onClose();
+        router.push(`/payment?id=${insuranceId}`);
+      }, 2000);
+    }, 5000); // Simulate payment after 5 seconds
+
+    // Cleanup timeout on unmount or when show changes
+    return () => clearTimeout(timeoutId);
   }, [show, insuranceId, apiUrl, onClose, router]);
 
   if (!show) return null;

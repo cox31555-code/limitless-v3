@@ -154,15 +154,29 @@ const VehicleDetailsForm = ({
   // Fetch makes on component mount
   const fetchMakes = useCallback(async () => {
     try {
-      const response = await fetch(`/api/vehicle-models/makes`);
-      if (response.ok) {
-        const result = await response.json();
-        const makes = result.data || [];
-        dispatch({ type: "SET_MAKES", payload: makes });
+      // ============ BACKEND REQUEST COMMENTED OUT - USING DUMMY DATA ============
+      // const response = await fetch(`/api/vehicle-models/makes`);
+      // if (response.ok) {
+      //   const result = await response.json();
+      //   const makes = result.data || [];
+      //   dispatch({ type: "SET_MAKES", payload: makes });
 
-        if (shouldAutoSelect(makes)) {
-          setValue("vehicleDetails.make", makes[0]);
-        }
+      //   if (shouldAutoSelect(makes)) {
+      //     setValue("vehicleDetails.make", makes[0]);
+      //   }
+      // }
+      // ============ END OF COMMENTED BACKEND REQUEST ============
+
+      // Dummy makes data for testing
+      const makes = [
+        "Toyota", "Honda", "Ford", "BMW", "Mercedes-Benz",
+        "Audi", "Volkswagen", "Nissan", "Hyundai", "Kia",
+        "Mazda", "Subaru", "Lexus", "Volvo", "Jaguar"
+      ];
+      dispatch({ type: "SET_MAKES", payload: makes });
+
+      if (shouldAutoSelect(makes)) {
+        setValue("vehicleDetails.make", makes[0]);
       }
     } catch (error) {
       console.error("Error fetching makes:", error);
@@ -176,28 +190,58 @@ const VehicleDetailsForm = ({
     if (!queryString) return;
 
     try {
-      const response = await fetch(
-        `/api/vehicle-models/options?${queryString}`
-      );
+      // ============ BACKEND REQUEST COMMENTED OUT - USING DUMMY DATA ============
+      // const response = await fetch(
+      //   `/api/vehicle-models/options?${queryString}`
+      // );
 
-      if (!response.ok) {
-        throw new Error(
-          `HTTP ${response.status}: Failed to fetch vehicle data`
-        );
+      // if (!response.ok) {
+      //   throw new Error(
+      //     `HTTP ${response.status}: Failed to fetch vehicle data`
+      //   );
+      // }
+
+      // const result = await response.json();
+
+      // if (result.status === "success") {
+      //   const { options, autoSelect } = result.data;
+      // ============ END OF COMMENTED BACKEND REQUEST ============
+
+      // Simulate async delay
+      await new Promise(resolve => setTimeout(resolve, 300));
+
+      // Dummy vehicle options data
+      const make = watch("vehicleDetails.make");
+      const model = watch("vehicleDetails.model");
+      const year = watch("vehicleDetails.year");
+      const doors = watch("vehicleDetails.doors");
+      const fuel = watch("vehicleDetails.fuel");
+
+      const optionsToUpdate = {
+        models: make ? ["Corolla", "Camry", "RAV4", "Highlander", "Prius"] : [],
+        years: model ? ["2024", "2023", "2022", "2021", "2020", "2019"] : [],
+        doors: year ? ["2", "4", "5"] : [],
+        fuels: doors ? ["Petrol", "Diesel", "Hybrid", "Electric"] : [],
+        transmissions: fuel ? ["Manual", "Automatic"] : [],
+      };
+
+      // Auto-select first option if only one available
+      let valuesToUpdate = {};
+      let fieldsToTrigger = [];
+      let autoSelect = {};
+
+      if (optionsToUpdate.models.length === 1 && !model) {
+        autoSelect.model = optionsToUpdate.models[0];
       }
-
-      const result = await response.json();
-
-      if (result.status === "success") {
-        const { options, autoSelect } = result.data;
-
-        const optionsToUpdate = {
-          models: options?.models || [],
-          years: options?.years || [],
-          doors: options?.doors || [],
-          fuels: options?.fuel || [],
-          transmissions: options?.transmissions || [],
-        };
+      if (optionsToUpdate.years.length === 1 && !year) {
+        autoSelect.year = optionsToUpdate.years[0];
+      }
+      if (optionsToUpdate.doors.length === 1 && !doors) {
+        autoSelect.doors = optionsToUpdate.doors[0];
+      }
+      if (optionsToUpdate.fuels.length === 1 && !fuel) {
+        autoSelect.fuel = optionsToUpdate.fuels[0];
+      }
 
         // Ensure auto-selected values are included in options
         if (autoSelect) {
@@ -216,9 +260,6 @@ const VehicleDetailsForm = ({
             }
           });
         }
-
-        let valuesToUpdate = {};
-        let fieldsToTrigger = [];
 
         if (autoSelect && Object.keys(autoSelect).length > 0) {
           isAutoSelectingRef.current = true;
@@ -258,9 +299,6 @@ const VehicleDetailsForm = ({
             isAutoSelectingRef.current = false;
           }, 100);
         }
-      } else {
-        throw new Error(result.message || "Failed to fetch vehicle data");
-      }
     } catch (error) {
       console.error("Error fetching vehicle data:", error);
       dispatch({ type: "SET_ERROR", payload: error.message });
@@ -377,14 +415,31 @@ const VehicleDetailsForm = ({
 
     setIsLoadingVehicleData(true);
     try {
-      // Use only DVLA endpoint
-      const apiUrl = `/api/vehicle-search/dvla/${encodeURIComponent(
-        cleanRegNumber
-      )}`;
+      // ============ BACKEND REQUEST COMMENTED OUT - USING DUMMY DATA ============
+      // // Use only DVLA endpoint
+      // const apiUrl = `/api/vehicle-search/dvla/${encodeURIComponent(
+      //   cleanRegNumber
+      // )}`;
 
-      const response = await axios.get(apiUrl);
-      if (response.data.status === "success" && response.data.data) {
-        const vehicleData = response.data.data;
+      // const response = await axios.get(apiUrl);
+      // if (response.data.status === "success" && response.data.data) {
+      //   const vehicleData = response.data.data;
+      // ============ END OF COMMENTED BACKEND REQUEST ============
+
+      // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 800));
+
+      // Dummy vehicle data for testing
+      const vehicleData = {
+        registrationNumber: cleanRegNumber,
+        make: "Toyota",
+        model: "Corolla",
+        yearOfManufacture: "2022",
+        fuelType: "Petrol",
+        transmission: "Automatic",
+        colour: "Silver",
+        cylinderCapacity: "1800cc",
+      };
 
         setFoundVehicleData(vehicleData);
         setShowFoundData(true);
@@ -411,7 +466,6 @@ const VehicleDetailsForm = ({
         clearErrors("vehicleDetails.type");
         clearErrors("vehicleDetails.make");
         clearErrors("vehicleDetails.model");
-      }
     } catch (error) {
       console.error("Error fetching vehicle data:", error);
       setError("vehicleDetails.registrationNumber", {
@@ -466,7 +520,6 @@ const VehicleDetailsForm = ({
                     e.target.value = e.target.value.toUpperCase();
                   },
                 })}
-                value={watch("vehicleDetails.registrationNumber") || ""}
                 error={errors.vehicleDetails?.registrationNumber}
                 button={
                   <ConfirmBtn
@@ -493,7 +546,6 @@ const VehicleDetailsForm = ({
                 placeholder="Enter your Registration number"
                 {...register("vehicleDetails.registrationNumber")}
                 error={errors.vehicleDetails?.registrationNumber}
-                value={watch("vehicleDetails.registrationNumber") || ""}
                 disabled={true}
                 button={
                   <ConfirmBtn
